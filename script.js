@@ -1,53 +1,99 @@
+// Backend API base URL
+const API = "https://backend-a4gt.onrender.com"   // keep empty for same server (works on Render)
+
+// ------------------
+// SIGNUP
+// ------------------
+
 async function signup(){
 
-let username=document.getElementById("su_user").value
-let password=document.getElementById("su_pass").value
+const username = document.getElementById("su_user").value
+const password = document.getElementById("su_pass").value
 
-let res=await fetch("/signup",{
+const res = await fetch(`${API}/signup`,{
 method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({username,password})
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+username:username,
+password:password
+})
 })
 
-let data=await res.json()
+const data = await res.json()
+
 alert(data.message)
 
 }
+
+// ------------------
+// LOGIN
+// ------------------
 
 async function login(){
 
-let username=document.getElementById("li_user").value
-let password=document.getElementById("li_pass").value
+const username = document.getElementById("li_user").value
+const password = document.getElementById("li_pass").value
 
-let res=await fetch("/login",{
+const res = await fetch(`${API}/login`,{
 method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({username,password})
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+username:username,
+password:password
+})
 })
 
-let data=await res.json()
+const data = await res.json()
+
 alert(data.message)
 
 }
 
+// ------------------
+// PLANT IDENTIFICATION
+// ------------------
+
 async function identifyPlant(){
 
-let file=document.getElementById("plantImage").files[0]
+const fileInput = document.getElementById("plantImage")
+const file = fileInput.files[0]
 
-let formData=new FormData()
+if(!file){
+alert("Please upload a plant image")
+return
+}
+
+const formData = new FormData()
 formData.append("image",file)
 
-let res=await fetch("/identify",{
+const res = await fetch(`${API}/identify`,{
 method:"POST",
 body:formData
 })
 
-let data=await res.json()
+const data = await res.json()
 
-document.getElementById("result").innerHTML=
+if(data.error){
+document.getElementById("result").innerHTML =
+`<p>${data.error}</p>`
+return
+}
+
+document.getElementById("result").innerHTML =
+
 `
-<h3>${data.scientific}</h3>
+<h3>Scientific Name</h3>
+<p>${data.scientific}</p>
+
+<h3>Description</h3>
 <p>${data.description}</p>
+
+<h3>Medicinal Uses</h3>
 <p>${data.uses}</p>
 `
+
 }
