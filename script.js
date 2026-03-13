@@ -1,0 +1,53 @@
+async function signup(){
+
+let username=document.getElementById("su_user").value
+let password=document.getElementById("su_pass").value
+
+let res=await fetch("/signup",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({username,password})
+})
+
+let data=await res.json()
+alert(data.message)
+
+}
+
+async function login(){
+
+let username=document.getElementById("li_user").value
+let password=document.getElementById("li_pass").value
+
+let res=await fetch("/login",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({username,password})
+})
+
+let data=await res.json()
+alert(data.message)
+
+}
+
+async function identifyPlant(){
+
+let file=document.getElementById("plantImage").files[0]
+
+let formData=new FormData()
+formData.append("image",file)
+
+let res=await fetch("/identify",{
+method:"POST",
+body:formData
+})
+
+let data=await res.json()
+
+document.getElementById("result").innerHTML=
+`
+<h3>${data.scientific}</h3>
+<p>${data.description}</p>
+<p>${data.uses}</p>
+`
+}
